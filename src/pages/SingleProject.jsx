@@ -20,7 +20,7 @@ export function SingleProject() {
   const API = import.meta.env.VITE_API_BASE_URL;
 
   useEffect(() => {
-    fetch(`${API}/api/projects/${slug}`)
+    fetch(`${import.meta.env.VITE_API_URL}/projects/${slug}`)
       .then((res) => {
         if (res.status === 404) {
           setNotFound(true);

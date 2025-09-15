@@ -15,7 +15,7 @@ export function SinglePage() {
 
 
   useEffect(() => {
-    fetch(`${API}/api/pages/${slug}`)
+    fetch(`${import.meta.env.VITE_API_URL}/pages/${slug}`)
       .then((res) => {
         if (!res.ok) {
           if (res.status === 404) {

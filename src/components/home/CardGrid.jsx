@@ -15,15 +15,8 @@ export function CardGrid() {
   ;
 
   useEffect(() => {
-    console.log("→ API base:", API);
-    console.log("→ Fetching:", `${API}/api/projects`);
-
-    fetch(`${API}/api/projects`)
-      .then((res) => {
-        console.log("→ HTTP status:", res.status);
-        if (!res.ok) throw new Error(res.statusText);
-        return res.json();
-      })
+    fetch(`${import.meta.env.VITE_API_URL}/projects`)
+      .then((res) => res.json())
       .then((data) => {
         console.log("→ Raw data from API:", data);
         const featured = Object.values(data)

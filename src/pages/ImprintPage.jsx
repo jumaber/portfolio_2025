@@ -8,7 +8,7 @@ export function ImprintPage() {
   const API = import.meta.env.VITE_API_BASE_URL;
 
    useEffect(() => {
-      fetch(`${API}/api/pages/imprint`)
+      fetch(`${import.meta.env.VITE_API_URL}/pages/imprint`)
         .then((res) => res.json())
         .then((data) => {
           console.log("Fetched page:", data);

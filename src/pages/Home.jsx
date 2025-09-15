@@ -20,10 +20,11 @@ export function Home() {
 
 
   useEffect(() => {
-    fetch(`${API}/api/pages/home`)
+    fetch(`${import.meta.env.VITE_API_URL}/pages/home`)
       .then((res) => res.json())
       .then((data) => {
         console.log("Fetched page:", data);
+        console.log(data);
         setPage(data);
       })
       .catch((err) => console.error("Failed to fetch page:", err));

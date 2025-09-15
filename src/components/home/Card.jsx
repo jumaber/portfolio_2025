@@ -15,16 +15,11 @@ export function Card({ slug, card: cardProp, project }) {
   const API = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
   useEffect(() => {
-    if (!card && slug) {
-      fetch(`${API}/api/projects/${slug}`)
-        .then((res) => {
-          if (!res.ok) throw new Error(`Status ${res.status}`);
-          return res.json();
-        })
-        .then((data) => setCard(data))
-        .catch((err) => console.error("❌ Failed to fetch card:", err));
-    }
-  }, [slug, card, API]);
+    fetch(`${import.meta.env.VITE_API_URL}/projects/${slug}`)
+      .then((res) => res.json())
+      .then((data) => setCard(data))
+      .catch((err) => console.error("❌ Failed to fetch card:", err));
+  }, [slug]);
 
   if (!card) return null;
 
