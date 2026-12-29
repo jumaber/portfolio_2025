@@ -1,4 +1,5 @@
-import { Button } from "../other/Button"
+import { Button } from "../other/Button";
+import { Reveal } from "../other/Reveal";
 
 export function Contact({
   contactTitle,
@@ -15,11 +16,16 @@ export function Contact({
 
   return (
     <>
-      <div className="py-20">
+      <Reveal className="contact-panel relative mt-20 mb-10 px-6 py-14 md:px-12 md:py-20 rounded-sm overflow-hidden">
+        <div className="contact-glow" aria-hidden="true">
+          <i className="glow-pink"></i>
+          <i className="glow-yellow"></i>
+          <i className="glow-blue"></i>
+        </div>
         <div className="text-h2 blue pb-4 md:pb-6">{contactTitle}</div>
 
         <div
-          className="paragraph pb-10"
+          className="contact-line pb-8"
           dangerouslySetInnerHTML={{ __html: contactDescription }}
         ></div>
 
@@ -49,7 +55,7 @@ export function Contact({
         </div>
 
         <Button text={contactButton} to={contactButtonURL} />
-      </div>
+      </Reveal>
     </>
   );
 }

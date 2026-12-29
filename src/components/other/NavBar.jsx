@@ -7,12 +7,14 @@ export function NavBar() {
   const location = useLocation();
   const [show, setShow] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
+  const [atTop, setAtTop] = useState(window.scrollY < 10);
 
   let lastScrollY = window.scrollY;
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      setAtTop(currentScrollY < 10);
       if (currentScrollY < lastScrollY) {
         setShow(true);
       } else {
@@ -39,7 +41,11 @@ export function NavBar() {
 
   return (
     <div
-      className={`fixed top-0 left-0 z-50 w-screen px-4 md:px-8 lg:px-48 bg-[#FFF6F6] shadow-[0_2px_6px_rgba(0,0,0,0.06)] md:shadow-none transition-transform duration-300 ${
+      className={`fixed top-0 left-0 z-50 w-screen px-4 md:px-8 lg:px-48 transition-all duration-300 ${
+        atTop && !isOpen
+          ? "bg-transparent"
+          : "bg-[#FFF6F6]/85 backdrop-blur-md shadow-[0_2px_6px_rgba(0,0,0,0.06)] md:shadow-none"
+      } ${
         show ? "translate-y-0" : "-translate-y-full"
       }`}
     >
@@ -87,7 +93,7 @@ function DesktopMenu({ handleNavClick }) {
         <button
           key={id}
           onClick={() => handleNavClick(id)}
-          className="text-h5 blue cursor-pointer relative transition-all duration-200 hover:bg-[var(--color-yellow)] hover:scale-105 rounded-lg  hover:text-white px-2 box-decoration-clone"
+          className="text-h5 blue cursor-pointer relative transition-all duration-200 hover:bg-[var(--color-yellow)] hover:scale-105 rounded-lg px-2 box-decoration-clone"
         >
           {id.charAt(0).toUpperCase() + id.slice(1)}
         </button>
@@ -98,12 +104,13 @@ function DesktopMenu({ handleNavClick }) {
 
 function MobileMenu({ handleNavClick }) {
   return (
-    <div className="md:hidden flex flex-col items-end pr-4 gap-2 pb-6 pt-4 bg-[#FFF6F6] ">
-      {["work", "about", "experience", "contact"].map((id) => (
+    <div className="md:hidden flex flex-col items-end pr-4 gap-2 pb-6 pt-4">
+      {["work", "about", "experience", "contact"].map((id, i) => (
         <button
           key={id}
           onClick={() => handleNavClick(id)}
-          className="text-h2 blue cursor-pointer"
+          style={{ animationDelay: `${i * 60}ms` }}
+          className="stagger text-h2 blue cursor-pointer"
         >
           {id.charAt(0).toUpperCase() + id.slice(1)}
         </button>

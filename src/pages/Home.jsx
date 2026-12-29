@@ -71,7 +71,7 @@ export function Home() {
     <>
       <NavBar />
       <ScrollTracker />
-      <div className="h-full bg-[#FFF6F6] flex flex-col items-start px-4 md:px-8 lg:px-48 max-w-full overflow-x-hidden">
+      <div className="relative z-0 h-full bg-[#FFF6F6] flex flex-col items-start px-4 md:px-8 lg:px-48 max-w-full overflow-x-hidden">
         <div className="w-full max-w-[800px] mx-auto">
           <HomeIntro
             greet={greet}

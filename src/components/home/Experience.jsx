@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Reveal } from "../other/Reveal";
 
 export function Experience({ experience = [] }) {
   // initialize to first company if any
@@ -13,7 +14,7 @@ export function Experience({ experience = [] }) {
   if (!experience.length || !activeContent) return null;
 
   return (
-    <div className="w-full pt-20">
+    <Reveal className="w-full pt-20">
       <div className="text-h2 blue pb-8">Working Experience</div>
 
       <div className="flex flex-col lg:flex-row gap-6">
@@ -58,11 +59,12 @@ export function Experience({ experience = [] }) {
             </div>
           </div>
 
-          <ul className="space-y-4 list-none animate-fade-slide">
+          <ul className="space-y-4 list-none">
             {activeContent.highlights?.map((item, index) => (
               <li
                 key={index}
-                className="paragraph relative pl-6 before:absolute before:bg-[#333] before:left-0 before:top-[1.1rem] before:w-1 before:h-1 before:rounded-full"
+                style={{ animationDelay: `${120 + index * 110}ms` }}
+                className="stagger paragraph relative pl-6 before:absolute before:bg-[#333] before:left-0 before:top-[1.1rem] before:w-1 before:h-1 before:rounded-full"
               >
                 {item}
               </li>
@@ -70,6 +72,6 @@ export function Experience({ experience = [] }) {
           </ul>
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }

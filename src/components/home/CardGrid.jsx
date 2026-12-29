@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Card } from "./Card";
+import { Reveal } from "../other/Reveal";
 
 function chunkArray(array, size) {
   const result = [];
@@ -33,10 +34,14 @@ export function CardGrid() {
     <section id="work" className="flex flex-col gap-5">
       {rows.map((row, rowIndex) => (
         <div key={rowIndex} className="flex flex-col md:flex-row gap-5">
-          {row.map((proj) => (
-            <div key={proj.slug} className="w-full md:w-1/2">
-              <Card slug={proj.slug} />
-            </div>
+          {row.map((proj, i) => (
+            <Reveal
+              key={proj.slug}
+              delay={i * 120}
+              className="w-full md:w-1/2"
+            >
+              <Card slug={proj.slug} card={proj} tint={rowIndex * 2 + i} />
+            </Reveal>
           ))}
         </div>
       ))}

@@ -1,3 +1,5 @@
+import { Reveal } from "../other/Reveal";
+
 export function About({
   aboutTitle,
   aboutDescription,
@@ -5,9 +7,11 @@ export function About({
 }) {
   return (
     <section id="about" className="flex flex-col w-full pt-20 md:pt-02 ">
-      <div className="text-h2 blue pb-4 md:pb-6">{aboutTitle}</div>
+      <Reveal>
+        <div className="text-h2 blue pb-4 md:pb-6">{aboutTitle}</div>
+      </Reveal>
       <div className="flex flex-col items-start w-full md:flex-row gap-10">
-        <div className="paragraph lg:max-w-[600px]">
+        <Reveal className="paragraph lg:max-w-[600px]">
           {aboutDescription?.blocks?.map((block, index) => {
             switch (block.type) {
               case "paragraph":
@@ -28,12 +32,14 @@ export function About({
                 return null;
             }
           })}
-        </div>
+        </Reveal>
+        <Reveal delay={150} className="portrait w-full md:w-72 md:shrink-0 md:sticky md:top-24 mt-7">
         <img
           src={aboutPortrait}
           alt="Julia Mari Bernaus"
-          className="w-full md:max-w-2xs h-auto object-contain pt-7"
+          className="w-full h-auto object-contain"
         />
+        </Reveal>
       </div>
     </section>
   );

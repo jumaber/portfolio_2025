@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import DefaultImage from "../other/DefaultImage";
 import { useProjectClickTracker } from "../other/useProjectClickTracker";
 
-export function Card({ slug, card: cardProp, project }) {
+export function Card({ slug, card: cardProp, project, tint = 0 }) {
   const { track } = useProjectClickTracker();
   const [card, setCard] = useState(cardProp || project || null);
 
@@ -15,11 +15,13 @@ export function Card({ slug, card: cardProp, project }) {
   const API = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
 
   useEffect(() => {
+    // Already have the project: no need to load it again
+    if (cardProp || project) return;
     fetch(`${import.meta.env.VITE_API_URL}/projects/${slug}`)
       .then((res) => res.json())
       .then((data) => setCard(data))
       .catch((err) => console.error("❌ Failed to fetch card:", err));
-  }, [slug]);
+  }, [slug, cardProp, project]);
 
   if (!card) return null;
 
@@ -33,8 +35,8 @@ export function Card({ slug, card: cardProp, project }) {
       onClick={handleClick}
       className="cursor-pointer"
     >
-      <div className="group flex flex-col h-full bg-white p-4 rounded-sm shadow-soft transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
-        <div className="overflow-hidden rounded-sm">
+      <div className="group flex flex-col h-full bg-white p-4 rounded-sm shadow-soft transition-all duration-500 ease-out hover:shadow-[0_18px_40px_rgba(12,0,147,0.10)] hover:-translate-y-1.5">
+        <div className={`card-stage card-stage-${tint % 3} overflow-hidden rounded-sm`}>
           <img
             src={cloudinaryImage(card.cardImage, 800) || DefaultImage}
             srcSet={`
@@ -45,7 +47,7 @@ export function Card({ slug, card: cardProp, project }) {
             sizes="(max-width: 640px) 400px, (max-width: 1024px) 800px, 1200px"
             alt={card.cardTitle}
             loading="lazy"
-            className="w-full aspect-[4/3] h-full transition-transform duration-300 group-hover:scale-105"
+            className="relative w-full aspect-[4/3] h-full transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-translate-y-1"
           />
         </div>
         <div className="mt-3">

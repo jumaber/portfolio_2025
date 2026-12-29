@@ -409,7 +409,7 @@ codex-editor__redactor{
 .loading-glow.is-visible {
   opacity: 1;
 }
-.loading-glow i {
+.loading-glow i, .hero-glow i, .contact-glow i {
   position: absolute;
   width: 130vmax;
   height: 130vmax;
@@ -417,13 +417,13 @@ codex-editor__redactor{
   border-radius: 50%;
   animation: glow-breathe 7s ease-in-out infinite alternate;
 }
-.loading-glow .glow-pink {
+.glow-pink {
   background: radial-gradient(closest-side, rgb(255 167 167 / 0.75), rgb(255 167 167 / 0.28) 45%, rgb(255 167 167 / 0));
 }
-.loading-glow .glow-yellow {
+.glow-yellow {
   background: radial-gradient(closest-side, rgb(254 255 170 / 0.8), rgb(254 255 170 / 0.3) 45%, rgb(254 255 170 / 0));
 }
-.loading-glow .glow-blue {
+.glow-blue {
   background: radial-gradient(closest-side, rgb(116 104 235 / 0.42), rgb(116 104 235 / 0.15) 45%, rgb(116 104 235 / 0));
 }
 .loading-glow .glow-pink { left: -8%; top: 28%; --x: 9vmax; --y: 5vmax; }
@@ -433,8 +433,71 @@ codex-editor__redactor{
   from { transform: translate(0, 0) scale(0.82); opacity: 0.6; }
   to { transform: translate(var(--x), var(--y)) scale(1.08); opacity: 1; }
 }
+/* ✨ Homepage motion */
+.hero {
+  min-height: min(84svh, 860px);
+}
+/* The loading glow stays behind the intro, much lighter, and fades into cream */
+.hero-glow {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  opacity: 0.62;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+.hero-glow i { width: 110vmax; height: 110vmax; margin: -55vmax 0 0 -55vmax; animation-duration: 11s; }
+.hero-glow .glow-pink { left: -14%; top: 92%; --x: 8vmax; --y: -5vmax; }
+.hero-glow .glow-yellow { left: 106%; top: 6%; --x: -9vmax; --y: 6vmax; animation-delay: -4s; }
+.hero-glow .glow-blue { left: 112%; top: 72%; --x: -10vmax; --y: -8vmax; animation-delay: -8s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); }
+}
+.rise { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both; }
+.rise:nth-child(3) { animation-delay: 0.45s; }
+.rise:nth-child(4) { animation-delay: 0.6s; }
+.rise:nth-child(5) { animation-delay: 0.8s; }
+.rise:nth-child(6) { animation-delay: 0.95s; }
+.stagger { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s ease var(--delay), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Project pictures float on the brand colours */
+.card-stage-0 { background: linear-gradient(140deg, #ffd9d6, #fff1ea 55%, #feffd9); }
+.card-stage-1 { background: linear-gradient(140deg, #e4dffb, #f6eef8 55%, #ffe3e0); }
+.card-stage-2 { background: linear-gradient(140deg, #fdffc9, #fff8e6 55%, #e9e3fb); }
+
+.portrait { overflow: hidden; border-radius: 0.25rem; }
+.portrait img { transform: scale(1.12); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay); }
+.portrait.is-visible img { transform: none; }
+
+/* The gradient comes back to say goodbye */
+.contact-panel { background: #fff; isolation: isolate; }
+.contact-glow { position: absolute; inset: 0; z-index: -1; opacity: 0.8; }
+.contact-glow i { width: 900px; height: 900px; margin: -450px 0 0 -450px; animation-duration: 9s; }
+.contact-glow .glow-pink { left: 0; top: 20%; --x: 60px; --y: 40px; }
+.contact-glow .glow-yellow { left: 100%; top: 0; --x: -70px; --y: 50px; animation-delay: -3s; }
+.contact-glow .glow-blue { left: 80%; top: 120%; --x: -80px; --y: -50px; animation-delay: -6s; }
+.contact-line {
+  font: 300 clamp(1.625rem, 5vw, 2.5rem) / 1.25 'Inter', sans-serif;
+  max-width: 18em;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .loading-glow i { animation: none; }
+  .loading-glow i, .hero-glow i, .contact-glow i, .rise, .stagger, .animate-fade-slide { animation: none; }
+  .reveal, .portrait img { transition: none; opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
 }
 
 /**** EditorJS Styling *****/

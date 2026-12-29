@@ -15,13 +15,18 @@ export function HomeIntro({
   return (
     <section
       id="home"
-      className="flex flex-col w-full pt-20 gap-1 lg:max-w-[900px]"
+      className="hero relative flex flex-col justify-center w-full pt-20 gap-1 lg:max-w-[900px]"
     >
-      <div className="text-h2 blue">{greet}</div>
-      <div className="title pink">{introTitle}</div>
-      <div className="subtitle">{subtitle}</div>
+      <div className="hero-glow" aria-hidden="true">
+        <i className="glow-pink"></i>
+        <i className="glow-yellow"></i>
+        <i className="glow-blue"></i>
+      </div>
+      <div className="text-h2 blue rise">{greet}</div>
+      <div className="title pink rise">{introTitle}</div>
+      <div className="subtitle rise">{subtitle}</div>
 
-      <div className="paragraph lg:max-w-[600px] pt-4">
+      <div className="paragraph lg:max-w-[600px] pt-4 rise">
         {description?.blocks?.map((block, index) => {
           switch (block.type) {
             case "paragraph":
@@ -44,7 +49,7 @@ export function HomeIntro({
         })}
       </div>
 
-      <div className="flex flex-row w-full items-start gap-4 pt-8 pb-12 z-10 relative">
+      <div className="flex flex-row w-full items-start gap-4 pt-8 pb-12 z-10 relative rise">
         <a href={githubURL} target="_blank" rel="noopener noreferrer">
           <img
             src={GithubImage}
