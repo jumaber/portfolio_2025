@@ -31,8 +31,10 @@ export function EditHomeExperience({ form: initialForm, onChange }) {
 
   function handleAddEntry() {
     if (!newEntry.experienceTitle.trim()) return;
-    const updated = [...form.experience, { ...newEntry }];
+    // Newest job first: the home page shows them in this order
+    const updated = [{ ...newEntry }, ...form.experience];
     handleFormUpdate(updated);
+    setExpandedIndex(0); // open it, ready for adding highlights
     setNewEntry({
       experienceTitle: "",
       experienceCompany: "",
