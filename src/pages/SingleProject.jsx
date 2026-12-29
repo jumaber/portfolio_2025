@@ -10,6 +10,7 @@ import { Process } from "../components/projects/Process";
 import { HeroImage } from "../components/projects/HeroImage";
 import { RelatedProjects } from "../components/projects/RelatedProjects";
 import { CustomHtml } from "../components/projects/CustomHtml";
+import { LinsenpateDesignSystem } from "../components/projects/LinsenpateDesignSystem";
 import { LoadingScreen } from "../components/other/LoadingScreen";
 import { ScrollTracker } from "../components/other/ScrollTracker";
 
@@ -132,10 +133,14 @@ export function SingleProject() {
           />
         </section>
 
-        {/* Custom HTML */}
+        {/* Custom HTML (Linsenpate has its own responsive version) */}
         {project.customHtml && (
-          <section id="customHtml">
-            <CustomHtml html={project.customHtml} />
+          <section id="customHtml" className="w-full">
+            {slug === "linsenpate" ? (
+              <LinsenpateDesignSystem />
+            ) : (
+              <CustomHtml html={project.customHtml} />
+            )}
           </section>
         )}
 
