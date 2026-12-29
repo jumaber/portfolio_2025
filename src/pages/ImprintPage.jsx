@@ -44,7 +44,7 @@ export function ImprintPage() {
             <h2 className="text-h4 mb-2">Contact</h2>
             <p className="paragraph">
               Email:{" "}
-              <a href={imprint.imprintEmailURL} className="links links:hover">
+              <a href={`mailto:${imprint.imprintContactEmail}`} className="links links:hover">
                 {imprint.imprintContactEmail}
               </a>
             </p>

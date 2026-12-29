@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export function Button({
   text = "Contact me!",
-  to = "mailto:hi@juliamaribernaus.com",
+  to = "mailto:fraubernaus@gmail.com",
   ariaLabel = "Get in touch",
 }) {
   const isExternal = to.startsWith("http") || to.startsWith("mailto:");
