@@ -473,11 +473,6 @@ codex-editor__redactor{
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* Project pictures float on the brand colours */
-.card-stage-0 { background: linear-gradient(140deg, #ffd9d6, #fff1ea 55%, #feffd9); }
-.card-stage-1 { background: linear-gradient(140deg, #e4dffb, #f6eef8 55%, #ffe3e0); }
-.card-stage-2 { background: linear-gradient(140deg, #fdffc9, #fff8e6 55%, #e9e3fb); }
-
 .portrait { overflow: hidden; border-radius: 0.25rem; }
 .portrait img { transform: scale(1.12); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay); }
 .portrait.is-visible img { transform: none; }

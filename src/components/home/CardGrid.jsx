@@ -40,7 +40,7 @@ export function CardGrid() {
               delay={i * 120}
               className="w-full md:w-1/2"
             >
-              <Card slug={proj.slug} card={proj} tint={rowIndex * 2 + i} />
+              <Card slug={proj.slug} card={proj} />
             </Reveal>
           ))}
         </div>

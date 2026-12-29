@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import DefaultImage from "../other/DefaultImage";
 import { useProjectClickTracker } from "../other/useProjectClickTracker";
 
-export function Card({ slug, card: cardProp, project, tint = 0 }) {
+export function Card({ slug, card: cardProp, project }) {
   const { track } = useProjectClickTracker();
   const [card, setCard] = useState(cardProp || project || null);
 
@@ -36,7 +36,7 @@ export function Card({ slug, card: cardProp, project, tint = 0 }) {
       className="cursor-pointer"
     >
       <div className="group flex flex-col h-full bg-white p-4 rounded-sm shadow-soft transition-all duration-500 ease-out hover:shadow-[0_18px_40px_rgba(12,0,147,0.10)] hover:-translate-y-1.5">
-        <div className={`card-stage card-stage-${tint % 3} overflow-hidden rounded-sm`}>
+        <div className="overflow-hidden rounded-sm">
           <img
             src={cloudinaryImage(card.cardImage, 800) || DefaultImage}
             srcSet={`
