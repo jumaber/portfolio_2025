@@ -100,9 +100,16 @@ export function Home() {
           <section id="experience">
             <Experience experience={experience} />
           </section>
-
+        </div>
+        {/* The gradient returns behind the end of the page */}
+        <div className="closing relative w-full">
+          <div className="closing-glow" aria-hidden="true">
+            <i className="glow-pink"></i>
+            <i className="glow-yellow"></i>
+            <i className="glow-blue"></i>
+          </div>
           {/* Contact */}
-          <section id="contact">
+          <section id="contact" className="w-full max-w-[800px] mx-auto">
             <Contact
               contactTitle={contactTitle}
               contactDescription={contactDescription}
@@ -110,8 +117,8 @@ export function Home() {
               contactButtonURL={contactButtonURL}
             />
           </section>
+          <Footer />
         </div>
-        <Footer />
       </div>
     </>
   );

@@ -409,7 +409,7 @@ codex-editor__redactor{
 .loading-glow.is-visible {
   opacity: 1;
 }
-.loading-glow i, .hero-glow i {
+.loading-glow i, .hero-glow i, .closing-glow i {
   position: absolute;
   width: 130vmax;
   height: 130vmax;
@@ -477,13 +477,32 @@ codex-editor__redactor{
 .portrait img { transform: scale(1.12); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay); }
 .portrait.is-visible img { transform: none; }
 
+/* The gradient returns behind the whole end of the page */
+.closing { isolation: isolate; }
+.closing-glow {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(transparent, #000 55%);
+  mask-image: linear-gradient(transparent, #000 55%);
+}
+.closing-glow i { width: 110vmax; height: 110vmax; margin: -55vmax 0 0 -55vmax; animation-duration: 11s; }
+.closing-glow .glow-pink { left: -8%; top: 60%; --x: 8vmax; --y: 5vmax; }
+.closing-glow .glow-yellow { left: 106%; top: 30%; --x: -8vmax; --y: 5vmax; animation-delay: -4s; }
+.closing-glow .glow-blue { left: 80%; top: 125%; --x: -9vmax; --y: -7vmax; animation-delay: -8s; }
 .contact-line {
   font: 300 clamp(1.625rem, 5vw, 2.5rem) / 1.25 'Inter', sans-serif;
   max-width: 18em;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-glow i, .hero-glow i, .rise, .stagger, .animate-fade-slide { animation: none; }
+  .loading-glow i, .hero-glow i, .closing-glow i, .rise, .stagger, .animate-fade-slide { animation: none; }
   .reveal, .portrait img { transition: none; opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
