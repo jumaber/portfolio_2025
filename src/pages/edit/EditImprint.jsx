@@ -95,7 +95,7 @@ export function EditImprint() {
   async function handleDelete() {
     const toastId = toast.loading("Deleting imprint page…");
     try {
-      const res = await fetch(
+      const res = await authenticatedFetch(
         `${import.meta.env.VITE_API_URL}/pages/imprint`,
         {
           method: "DELETE",

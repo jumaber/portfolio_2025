@@ -103,8 +103,8 @@ export function EditHome() {
   async function handleDelete() {
     const toastId = toast.loading("Deleting home page…");
     try {
-      const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/pages/home}`,
+      const res = await authenticatedFetch(
+        `${import.meta.env.VITE_API_URL}/pages/home`,
         {
           method: "DELETE",
         }
