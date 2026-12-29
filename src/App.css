@@ -451,10 +451,17 @@ codex-editor__redactor{
   -webkit-mask-image: linear-gradient(#000 45%, transparent);
   mask-image: linear-gradient(#000 45%, transparent);
 }
-.hero-glow i { width: 110vmax; height: 110vmax; margin: -55vmax 0 0 -55vmax; animation-duration: 11s; }
-.hero-glow .glow-pink { left: -14%; top: 92%; --x: 8vmax; --y: -5vmax; }
-.hero-glow .glow-yellow { left: 106%; top: 6%; --x: -9vmax; --y: 6vmax; animation-delay: -4s; }
-.hero-glow .glow-blue { left: 112%; top: 72%; --x: -10vmax; --y: -8vmax; animation-delay: -8s; }
+.hero-glow i { width: 90vmax; height: 90vmax; margin: -45vmax 0 0 -45vmax; animation: glow-flow 7s ease-in-out infinite alternate; }
+.hero-glow .glow-pink { left: 0%; top: 98%; --x1: 34vw; --y1: -6vh; --x2: 78vw; --y2: 4vh; animation-duration: 8s; }
+.hero-glow .glow-yellow { left: 100%; top: 4%; --x1: -30vw; --y1: 12vh; --x2: -80vw; --y2: -2vh; animation-duration: 7s; }
+.hero-glow .glow-blue { left: 108%; top: 78%; --x1: -34vw; --y1: -6vh; --x2: -4vw; --y2: -26vh; animation-duration: 9.5s; }
+
+/* A wider path than the loading glow, with a bend, so the colours flow past each other */
+@keyframes glow-flow {
+  from { transform: translate(0, 0) scale(0.9); }
+  50% { transform: translate(var(--x1), var(--y1)) scale(1.1); }
+  to { transform: translate(var(--x2), var(--y2)) scale(0.95); }
+}
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(26px); }
@@ -492,10 +499,10 @@ codex-editor__redactor{
   -webkit-mask-image: linear-gradient(transparent, #000 55%);
   mask-image: linear-gradient(transparent, #000 55%);
 }
-.closing-glow i { width: 110vmax; height: 110vmax; margin: -55vmax 0 0 -55vmax; animation-duration: 11s; }
-.closing-glow .glow-pink { left: -8%; top: 60%; --x: 8vmax; --y: 5vmax; }
-.closing-glow .glow-yellow { left: 106%; top: 30%; --x: -8vmax; --y: 5vmax; animation-delay: -4s; }
-.closing-glow .glow-blue { left: 80%; top: 125%; --x: -9vmax; --y: -7vmax; animation-delay: -8s; }
+.closing-glow i { width: 90vmax; height: 90vmax; margin: -45vmax 0 0 -45vmax; animation: glow-flow 7s ease-in-out infinite alternate; }
+.closing-glow .glow-pink { left: 0%; top: 50%; --x1: 24vw; --y1: 14vh; --x2: 66vw; --y2: 22vh; animation-duration: 8s; }
+.closing-glow .glow-yellow { left: 104%; top: 42%; --x1: -36vw; --y1: -8vh; --x2: -84vw; --y2: 6vh; animation-duration: 7s; }
+.closing-glow .glow-blue { left: 86%; top: 112%; --x1: -40vw; --y1: -8vh; --x2: -82vw; --y2: 2vh; animation-duration: 9.5s; }
 .contact-line {
   font: 300 clamp(1.625rem, 5vw, 2.5rem) / 1.25 'Inter', sans-serif;
   max-width: 18em;
