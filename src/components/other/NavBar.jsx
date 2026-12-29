@@ -65,12 +65,12 @@ export function NavBar() {
           aria-label="Toggle navigation"
         >
           <span
-            className={`absolute w-6 h-0.75 bg-indigo-800 rounded-sm transition-transform duration-300 ${
+            className={`absolute w-6 h-0.75 bg-black rounded-sm transition-transform duration-300 ${
               isOpen ? "rotate-45" : "-translate-y-1.5"
             }`}
           ></span>
           <span
-            className={`absolute w-6 h-0.75 bg-indigo-800 rounded-sm transition-transform duration-300 ${
+            className={`absolute w-6 h-0.75 bg-black rounded-sm transition-transform duration-300 ${
               isOpen ? "-rotate-45" : "translate-y-1.5"
             }`}
           ></span>
