@@ -21,6 +21,7 @@ export function SingleProject() {
   const API = import.meta.env.VITE_API_BASE_URL;
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
     fetch(`${import.meta.env.VITE_API_URL}/projects/${slug}`)
       .then((res) => {
         if (res.status === 404) {
@@ -83,7 +84,7 @@ export function SingleProject() {
           "relatedProjects",
         ]}
       />
-      <div className="h-screen bg-[#FFF6F6] flex flex-col items-start max-w-full overflow-x-hidden pt-20 lg:pt-10">
+      <div className="min-h-screen bg-[#FFF6F6] flex flex-col items-start max-w-full overflow-x-hidden pt-20 lg:pt-10">
         {/* Intro Section */}
         <section id="intro" className="z-10 w-full">
           <Intro

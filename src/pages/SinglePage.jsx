@@ -36,7 +36,7 @@ export function SinglePage() {
     <>
       <NavBar />
       <ScrollTracker />
-      <div className="h-screen bg-[#FFF6F6] flex flex-col items-start w-screen overflow-x-hidden">
+      <div className="min-h-screen bg-[#FFF6F6] flex flex-col items-start w-screen overflow-x-hidden">
         <TextBlock data={page.blocks} />
       </div>
     </>
