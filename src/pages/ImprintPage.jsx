@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavBar } from "../components/other/NavBar";
-import { LoadingAnimation } from "../components/other/LoadingAnimation";
+import { LoadingScreen } from "../components/other/LoadingScreen";
 
 
 export function ImprintPage() {
@@ -17,7 +17,7 @@ export function ImprintPage() {
         .catch((err) => console.error("Failed to fetch page:", err));
     }, []);
   
-    if (!imprint) return <LoadingAnimation />;
+    if (!imprint) return <LoadingScreen />;
 
 
   return (
